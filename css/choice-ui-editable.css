@@ -1,0 +1,62 @@
+/*
+  六轮选择 UI 可修改入口
+  ------------------------------------------------------------
+  只想替换六轮选择左侧 UI 的“底图 / 边框”时，优先修改本文件。
+  - 底图：替换 assets/ui/choice-*.png 同名文件，或把对应变量改成新的 url(...)
+  - 边框：直接改颜色 / 宽度变量；如需整张边框图，可使用 *-border-image 变量
+  - 不需要修改 js/game.js 的选择逻辑
+*/
+
+:root {
+  /* 主 UI 面板底图：默认文件为透明占位，覆盖同名图片即可显示自定义底图 */
+  --choice-panel-bg-image: url("../assets/ui/choice-panel-bg.png");
+  --choice-panel-bg-size: 100% 100%;
+  --choice-panel-bg-position: center;
+  --choice-panel-bg-repeat: no-repeat;
+
+  /* 主 UI 面板边框 */
+  --choice-panel-border-width: 1px;
+  --choice-panel-border-color: rgba(205, 140, 70, 0.55);
+  --choice-panel-inner-border-width: 1px;
+  --choice-panel-inner-border-color: rgba(198, 133, 67, 0.22);
+  --choice-panel-border-image: none; /* 例：url("../assets/ui/choice-panel-border.png") */
+  --choice-panel-border-size: 100% 100%;
+  --choice-panel-border-position: center;
+  --choice-panel-border-repeat: no-repeat;
+
+  /* 标题区底图 / 边框 */
+  --choice-title-bg-image: url("../assets/ui/choice-title-bg.png");
+  --choice-title-bg-size: 100% 100%;
+  --choice-title-bg-position: center;
+  --choice-title-bg-repeat: no-repeat;
+  --choice-title-border-width: 1px;
+  --choice-title-border-color: rgba(198, 133, 67, 0.22);
+  --choice-title-inner-border-width: 1px;
+  --choice-title-inner-border-color: rgba(198, 133, 67, 0.12);
+  --choice-title-border-image: none; /* 例：url("../assets/ui/choice-title-border.png") */
+  --choice-title-border-size: 100% 100%;
+  --choice-title-border-position: center;
+  --choice-title-border-repeat: no-repeat;
+
+  /* 轮次标签底图 / 边框 */
+  --choice-round-label-bg-image: url("../assets/ui/choice-round-label-bg.png");
+  --choice-round-label-bg-size: 100% 100%;
+  --choice-round-label-bg-position: center;
+  --choice-round-label-bg-repeat: no-repeat;
+  --choice-round-label-border-width: 1px;
+  --choice-round-label-border-color: rgba(222, 154, 80, 0.46);
+
+  /* 选项按钮底图 / 边框 */
+  --choice-option-bg-image: url("../assets/ui/choice-option-bg.png");
+  --choice-option-bg-size: 100% 100%;
+  --choice-option-bg-position: center;
+  --choice-option-bg-repeat: no-repeat;
+  --choice-option-border-width: 1px;
+  --choice-option-border-color: rgba(219, 153, 82, 0.34);
+  --choice-option-hover-border-color: rgba(249, 196, 128, 0.72);
+  --choice-option-selected-bg-image: url("../assets/ui/choice-option-selected-bg.png");
+  --choice-option-selected-bg-size: 100% 100%;
+  --choice-option-selected-bg-position: center;
+  --choice-option-selected-bg-repeat: no-repeat;
+  --choice-option-selected-border-color: rgba(255, 207, 143, 0.96);
+}

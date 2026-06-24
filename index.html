@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090604" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>循影：哪吒闹海｜H5互动叙事版</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/choice-ui-editable.css" />
+</head>
+<body>
+  <!-- 中心高亮提示弹窗 -->
+  <div id="centerAlert" class="center-alert hidden">
+    <div class="center-alert-content">
+      <span id="centerAlertText">选择已完成</span>
+    </div>
+  </div>
+
+  <!-- 移动端扫码横屏提示 -->
+  <div id="orientationPrompt" class="orientation-prompt" aria-hidden="true">
+    <div class="orientation-card">
+      <div class="orientation-icon">↻</div>
+      <h2>请横屏体验</h2>
+      <p>为了完整显示卡牌与剧情界面，请将手机横向放置后继续游玩。</p>
+    </div>
+  </div>
+
+  <main id="app">
+    <!-- 加载场景 -->
+    <section id="loadingScene" class="scene active">
+      <div class="loading-wrap">
+        <h1 class="loading-title">循影 · 哪吒闹海</h1>
+        <div class="loading-bar">
+          <div id="loadingProgress" class="loading-fill"></div>
+        </div>
+        <p id="loadingPercent" class="loading-percent">0%</p>
+        <p id="loadingStatus" class="loading-status">正在加载首屏资源…</p>
+        <button id="startGameBtn" class="loading-start-btn" type="button" disabled>加载中</button>
+      </div>
+    </section>
+
+    <!-- 开场图片轮播 -->
+    <section id="introScene" class="scene slide-scene">
+      <img id="introSlideImage" class="slide-image" src="" alt="开场画面" />
+      <div class="slide-hint">点击任意位置继续 ›</div>
+    </section>
+
+    <!-- 视频开场 -->
+    <section id="videoScene" class="scene video-scene">
+      <video id="introVideo" playsinline webkit-playsinline preload="metadata" poster="assets/ui/intro-poster.webp">
+        <source src="assets/video/intro.mp4" type="video/mp4" />
+      </video>
+      <button id="skipVideoBtn" class="skip-video-btn">跳过动画</button>
+    </section>
+
+    <!-- 视频后转场图片 -->
+    <section id="videoEndScene" class="scene slide-scene">
+      <img id="videoEndSlideImage" class="slide-image" src="" alt="转场画面" />
+      <div class="slide-hint">点击任意位置继续 ›</div>
+    </section>
+    <!-- 六轮剧情选择 -->
+    <section id="choiceScene" class="scene choice-scene">
+      <div class="choice-wrap">
+        <div class="choice-ui-shell">
+          <header id="choiceTitleBox" class="choice-top">
+            <div class="title-box">
+              <p class="eyebrow">循影 · 哪吒闹海</p>
+              <p id="roundLabel" class="round-label">第一轮</p>
+              <h1 id="roundTitle">海岸对峙</h1>
+              <p id="roundDesc">海啸之后，虾兵蟹将逼近海岸，人类防线展开。你选择——</p>
+            </div>
+          </header>
+          <div id="choiceMain" class="choice-main"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Boss过渡 -->
+    <section id="transitionScene" class="scene transition-scene">
+      <div class="transition-wrap">
+        <img id="transitionImage" class="transition-image" src="" alt="过渡图片" />
+        <div class="transition-vignette"></div>
+        <div class="transition-copy">
+          <p class="eyebrow">路径显现</p>
+          <h1 id="transitionTitle">敌人显现</h1>
+          <p id="transitionText"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boss选择场景 -->
+    <section id="selectScene" class="scene select-scene">
+      <div class="select-container">
+        <h1 class="select-title">循影 · 哪吒闹海</h1>
+        <p class="select-subtitle">请选择你要挑战的Boss</p>
+        <div class="boss-select-grid">
+          <div class="boss-select-card">
+            <img src="assets/boss/dragon.webp" alt="暴走·灵脉龙王" />
+            <h2>暴走·灵脉龙王</h2>
+            <p>你又一次来到这里。<br>这一次，你要镇压的不是我，<br>而是整片海。</p>
+            <div class="boss-rule">正常难度 · 可使用全部卡牌 · Boss血量5</div>
+          </div>
+          <div class="boss-select-card">
+            <img src="assets/boss/greed.webp" alt="贪饕魇" />
+            <h2>贪饕魇</h2>
+            <p>海中的光，岸上的粮，深处的矿。<br>凡可取者，皆可取。</p>
+            <div class="boss-rule">特殊规则 · 火尖枪无法使用 · Boss血量5</div>
+          </div>
+          <div class="boss-select-card">
+            <img src="assets/boss/mirror.webp" alt="鉴我心" />
+            <h2>鉴我心</h2>
+            <p>你没有离开任何一边。<br>也没有真正站向任何一边。</p>
+            <div class="boss-rule">高难度 · 坚持7回合获得终局牌 · Boss血量8</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 战斗场景 -->
+    <section id="battleScene" class="scene battle-scene">
+      <div class="battle-wrap">
+        <div id="battleBgLayer" class="battle-bg-layer"></div>
+        <div class="battle-overlay"></div>
+        <div id="battleBanner" class="banner hidden"></div>
+        <div class="battle-title-plaque">
+          <div id="battleBossTitle" class="battle-boss-title">Boss</div>
+          <div id="battleRoundLabel" class="battle-round-label">第 1 回合</div>
+        </div>
+
+        <div class="battle-grid">
+          <section class="panel player-panel fighter-panel">
+            <div class="fighter-title-row">
+              <h3>玩家状态</h3>
+              <span id="turnStateText" class="intent-tag">玩家回合</span>
+            </div>
+            <div class="stat-line hp-stat"><span>血量</span><span id="playerHpText">3 / 3</span></div>
+            <div class="bar hp-bar"><span id="playerHpBar"></span></div>
+            <div class="lantern-row-wrap">
+              <span class="lantern-label">命灯</span>
+              <div id="playerLanterns" class="lantern-row"></div>
+            </div>
+            <div class="stat-line gap-top"><span>当前回合</span><span id="turnText">1</span></div>
+            <div class="battle-timer-block">
+              <div class="stat-line timer-line"><span>出牌倒计时</span><span id="timerText">--</span></div>
+              <div id="timerTrack" class="timer-track inactive"><span id="timerBar"></span></div>
+            </div>
+            <p id="playerHint" class="hint">每回合可出牌 1 张；15 秒未行动则视为放弃。</p>
+          </section>
+
+          <section class="panel boss-panel fighter-panel">
+            <div class="fighter-title-row">
+              <h3>Boss 状态</h3>
+              <span id="bossIntentText" class="intent-tag">蓄势</span>
+            </div>
+            <div class="stat-line"><span>名称</span><span id="bossNameText">-</span></div>
+            <div class="stat-line hp-stat"><span>血量</span><span id="bossHpText">5 / 5</span></div>
+            <div class="bar hp-bar"><span id="bossHpBar"></span></div>
+            <div class="lantern-row-wrap">
+              <span class="lantern-label">影灯</span>
+              <div id="bossLanterns" class="lantern-row"></div>
+            </div>
+            <div class="boss-rule-box">
+              <div class="boss-rule-title">特殊玩法</div>
+              <p id="bossRuleText" class="small"></p>
+            </div>
+          </section>
+
+          <section class="boss-stage">
+            <div class="boss-core">
+              <img id="bossImage" class="boss-image hidden" src="" alt="Boss形象" />
+              <div id="bossTextLayer">
+                <div id="bossStageName" class="boss-name">Boss</div>
+                <div id="bossStageDesc" class="boss-desc"></div>
+              </div>
+              <div id="bossCardReveal" class="boss-card-reveal hidden"></div>
+              <div id="bossActionWindow" class="boss-action-window hidden">
+                <div id="bossActionTitle" class="boss-action-title">Boss 行动</div>
+                <p id="bossActionText" class="boss-action-text"></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel log-panel">
+            <h3>战斗日志</h3>
+            <ul id="logList" class="log-list"></ul>
+          </section>
+
+          <section class="panel notice-panel">
+            <h3>行动区域</h3>
+            <div class="deck-board">
+              <div class="deck-item"><span>抽牌堆</span><strong id="drawPileCount">0</strong></div>
+              <div class="deck-item"><span>手牌</span><strong id="handCount">0</strong></div>
+              <div class="deck-item"><span>弃牌堆</span><strong id="discardPileCount">0</strong></div>
+              <div class="deck-item"><span>消耗区</span><strong id="exhaustPileCount">0</strong></div>
+            </div>
+            <div class="notice-actions">
+              <button class="ui-btn" id="passTurnBtn">放弃行动</button>
+              <button class="ui-btn" id="restartBattleBtn">重开本场</button>
+            </div>
+          </section>
+
+          <section class="panel hand-panel">
+            <div class="hand-top">
+              <div>
+                <h3>手牌区</h3>
+                <div class="hand-info">
+                  <span>初始手牌：3</span>
+                  <span>每回合抽牌：2</span>
+                  <span>上限：5</span>
+                </div>
+              </div>
+              <div id="handModeText" class="small">正常出牌</div>
+            </div>
+            <div id="battlePrompt" class="battle-prompt prompt-normal">
+              <div class="battle-prompt-name">战斗提示</div>
+              <p id="roundNotice" class="battle-prompt-text">请选择一张手牌使用。</p>
+              <p id="collapseNotice" class="battle-prompt-sub"></p>
+            </div>
+            <div id="handZone" class="hand-zone"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结局场景 -->
+    <section id="endingScene" class="scene ending-scene">
+      <img id="endingSlideImage" class="ending-slide-image" src="" alt="结局画面" />
+      <div class="ending-slide-hint">点击任意位置继续 ›</div>
+      <div id="endingContent" class="ending-content">
+        <h1 id="endingTitle">结局</h1>
+        <p id="endingText"></p>
+      </div>
+      <div id="endingActions" class="ending-actions">
+        <button class="ui-btn primary">选择其他Boss</button>
+        <button class="ui-btn">再战一场</button>
+        <button class="ui-btn">返回开场</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
